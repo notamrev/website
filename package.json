@@ -1,7 +1,7 @@
 {
   "name": "website",
   "version": "1.0.0",
-  "description": "Personal portfolio static site — Home/Newsletter/Trips/Projects/Resume, built from Notion + GitHub at build time",
+  "description": "Personal portfolio static site — Home/Notes/Trips/Projects/Resume, built from Notion + GitHub at build time",
   "private": true,
   "type": "module",
   "scripts": {

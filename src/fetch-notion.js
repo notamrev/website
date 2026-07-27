@@ -15,7 +15,7 @@ import {
 } from "./notion-utils.js";
 
 const ROOT = path.dirname(path.dirname(fileURLToPath(import.meta.url)));
-const OUTPUT_FILE = path.join(ROOT, "data", "newsletter.json");
+const OUTPUT_FILE = path.join(ROOT, "data", "notes.json");
 
 loadEnvIfPresent(path.join(ROOT, ".env"));
 
@@ -34,7 +34,7 @@ function writeOutput(entries) {
 async function main() {
   if (!NOTION_TOKEN || !NOTION_DATABASE_ID) {
     warn(
-      "NOTION_TOKEN or NOTION_DATABASE_ID not set — skipping Notion sync, leaving existing data/newsletter.json untouched."
+      "NOTION_TOKEN or NOTION_DATABASE_ID not set — skipping Notion sync, leaving existing data/notes.json untouched."
     );
     if (!fs.existsSync(OUTPUT_FILE)) writeOutput([]);
     return;
@@ -82,10 +82,10 @@ async function main() {
     }
 
     writeOutput(entries);
-    console.log(`[fetch-notion] Synced ${entries.length} newsletter entr${entries.length === 1 ? "y" : "ies"}.`);
+    console.log(`[fetch-notion] Synced ${entries.length} note entr${entries.length === 1 ? "y" : "ies"}.`);
   } catch (error) {
     warn(
-      `Failed to sync Notion content (${error.message}). Leaving existing data/newsletter.json untouched. ` +
+      `Failed to sync Notion content (${error.message}). Leaving existing data/notes.json untouched. ` +
         "Check NOTION_TOKEN and that the database is shared with your integration — see README.md."
     );
     if (!fs.existsSync(OUTPUT_FILE)) writeOutput([]);

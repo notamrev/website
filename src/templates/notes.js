@@ -1,9 +1,9 @@
 import { escapeHtml, formatDate } from "./util.js";
 
-export function renderNewsletterIndex(posts) {
+export function renderNotesIndex(posts) {
   if (!posts.length) {
-    return `<h2>Newsletter</h2>
-    <p class="empty-state">No posts yet — check back soon.</p>`;
+    return `<h2>Notes</h2>
+    <p class="empty-state">No notes yet — check back soon.</p>`;
   }
 
   const items = posts
@@ -20,18 +20,18 @@ export function renderNewsletterIndex(posts) {
     })
     .join("\n      ");
 
-  return `<h2>Newsletter</h2>
+  return `<h2>Notes</h2>
     <ul class="post-list">
       ${items}
     </ul>`;
 }
 
-export function renderNewsletterPost(post) {
+export function renderNotesPost(post) {
   const tagsHtml = post.tags?.length
     ? `<div>${post.tags.map((tag) => `<span class="tag">${escapeHtml(tag)}</span>`).join("")}</div>`
     : "";
 
-  return `<a class="back-link" href="index.html">&larr; All posts</a>
+  return `<a class="back-link" href="index.html">&larr; All notes</a>
     <h2>${escapeHtml(post.title)}</h2>
     <div class="post-meta">${formatDate(post.date)}</div>
     ${tagsHtml}

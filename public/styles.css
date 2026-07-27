@@ -246,6 +246,23 @@ a {
   background: none;
 }
 
+.post-content table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 1rem 0;
+}
+
+.post-content th,
+.post-content td {
+  border: 1px solid var(--border);
+  padding: 0.5rem 0.75rem;
+  text-align: left;
+}
+
+.post-content th {
+  background: var(--code-bg);
+}
+
 .back-link {
   display: inline-block;
   margin-bottom: 1.5rem;

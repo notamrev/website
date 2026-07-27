@@ -2,14 +2,14 @@ import { escapeHtml } from "./util.js";
 
 const NAV_ITEMS = [
   { key: "home", label: "Home", href: "index.html" },
-  { key: "newsletter", label: "Newsletter", href: "newsletter/index.html" },
+  { key: "notes", label: "Notes", href: "notes/index.html" },
   { key: "trips", label: "Trips", href: "trips/index.html" },
   { key: "projects", label: "Projects", href: "projects/index.html" },
   { key: "about", label: "About Me", href: "resume/index.html" },
 ];
 
 // `base` is the relative path back to the dist/ root: "" for root-level
-// pages (index.html), "../" for anything one directory deep (newsletter/*,
+// pages (index.html), "../" for anything one directory deep (notes/*,
 // trips/*, projects/index.html, resume/index.html). All internal links are
 // built from it so the same template works regardless of where the page
 // ends up on disk.

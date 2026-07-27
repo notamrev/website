@@ -5,7 +5,7 @@ import { fileURLToPath } from "node:url";
 import { renderLayout } from "./templates/layout.js";
 import { renderHome } from "./templates/home.js";
 import { renderResume } from "./templates/resume.js";
-import { renderNewsletterIndex, renderNewsletterPost } from "./templates/newsletter.js";
+import { renderNotesIndex, renderNotesPost } from "./templates/notes.js";
 import { renderProjects } from "./templates/projects.js";
 import { renderTripsIndex, renderTripPost } from "./templates/trips.js";
 
@@ -33,7 +33,7 @@ function writeFile(filePath, contents) {
 
 function main() {
   const resume = readJson(path.join(DATA_DIR, "resume.json"), { required: true });
-  const newsletterPosts = readJson(path.join(DATA_DIR, "newsletter.json"));
+  const notes = readJson(path.join(DATA_DIR, "notes.json"));
   const projects = readJson(path.join(DATA_DIR, "projects.json"));
   const trips = readJson(path.join(DATA_DIR, "trips.json"));
 
@@ -52,25 +52,25 @@ function main() {
     })
   );
 
-  // Newsletter index + individual posts
+  // Notes index + individual posts
   writeFile(
-    path.join(DIST_DIR, "newsletter", "index.html"),
+    path.join(DIST_DIR, "notes", "index.html"),
     renderLayout({
-      title: `Newsletter — ${resume.name}`,
+      title: `Notes — ${resume.name}`,
       base: "../",
-      activeNav: "newsletter",
-      bodyHtml: renderNewsletterIndex(newsletterPosts),
+      activeNav: "notes",
+      bodyHtml: renderNotesIndex(notes),
       name: resume.name,
     })
   );
-  for (const post of newsletterPosts) {
+  for (const post of notes) {
     writeFile(
-      path.join(DIST_DIR, "newsletter", `${post.slug}.html`),
+      path.join(DIST_DIR, "notes", `${post.slug}.html`),
       renderLayout({
-        title: `${post.title} — Newsletter — ${resume.name}`,
+        title: `${post.title} — Notes — ${resume.name}`,
         base: "../",
-        activeNav: "newsletter",
-        bodyHtml: renderNewsletterPost(post),
+        activeNav: "notes",
+        bodyHtml: renderNotesPost(post),
         name: resume.name,
       })
     );
@@ -139,7 +139,7 @@ function main() {
   }
 
   console.log(
-    `[build] Wrote dist/index.html, dist/newsletter/index.html (+${newsletterPosts.length} posts), ` +
+    `[build] Wrote dist/index.html, dist/notes/index.html (+${notes.length} posts), ` +
       `dist/trips/index.html (+${trips.length} trips), dist/projects/index.html, dist/resume/index.html.`
   );
 }
