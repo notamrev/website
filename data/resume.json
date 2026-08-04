@@ -9,10 +9,10 @@
   ],
   "bio": [
     "I grew up in Piscataway, New Jersey, did my schooling at NPS Yelahanka and college at PES in Electronic City, and somewhere along the way, Bangalore quietly became home.",
-    "I'll be honest: I'm the quiet one in most rooms. Small circle, happy to listen. But ask me about motorcycles, or the aviation documentary I watched at 1 a.m., or whatever research paper I accidentally fell into that week, and suddenly I'm the guy who won't stop talking. Consider yourself warned.",
-    "Weekends are sacred. They go to my saxophone, a bit of competitive gaming, football with friends, climbing walls, or disappearing on a trek with my camera and coming back with way too many photos. I cook (actually cook, not just survive), I've traded chasing gym numbers for calisthenics, and if there's a shiny new gadget out there, chances are I've already read three reviews and talked myself into wanting it."
+    "I'm the quiet one in most rooms — small circle, happy to listen. But ask about motorcycles, aviation documentaries, or whatever research paper I fell into that week, and I won't stop talking.",
+    "Weekends go to saxophone, football, climbing, treks with my camera, and actual cooking. I've traded chasing gym numbers for calisthenics, and I'm a sucker for a good gadget review."
   ],
-  "summary": "I write backend systems for a living, and somewhere along the way ended up doing a lot of the on-call/infrastructure work too. So I keep two versions of my résumé, and which one's relevant depends on what you're hiring for. The backend one is about shipping features end to end: Java, Kotlin, Go, Spring Boot, distributed systems, the kind of work where the win is a number going up on a dashboard. The SRE one is about the 2 a.m. version of me: Kubernetes, GitOps, incident response, keeping the lights on and the AWS bill down. Both describe the same stretch at Sahaj Software, just through a different lens. Grab whichever matches the role, or both for the full picture.",
+  "summary": "I write backend systems for a living, and ended up doing a lot of on-call/infrastructure work too — so I keep two résumés. The backend one covers feature delivery: Java, Kotlin, Go, Spring Boot, distributed systems. The SRE one covers the 2 a.m. version of me: Kubernetes, GitOps, incident response, keeping the AWS bill down. Same job, different lens — grab whichever matches the role.",
   "resumes": [
     {
       "label": "Backend / Product Engineering",
@@ -28,21 +28,21 @@
   "experience": [
     {
       "company": "Sahaj Software",
-      "title": "Software Engineer II",
+      "title": "Software Development Engineer",
       "location": "Bengaluru, KA",
       "dates": "Aug 2024 – Present",
       "narrative": [
-        "Most of my time here has gone into two very different kinds of work that turned out to be the same job. On the build side: a Kafka pipeline moving 4,000+ telemetry events a second into a state-level dashboard, an equity-management service that handles RSU grants and monetization end-to-end (with a zero-downtime move off QLDB onto Postgres along the way), and a couple of subscription-billing systems for Tata Motors' connected-vehicle fleet that took recurring revenue from ₹5 lakh to ₹1.5 crore a month across roughly 500K vehicles.",
-        "On the keep-it-running side, I've been the person who gets paged. I led recovery after a full production EKS cluster outage, including owning the client and developer comms through it, then rebuilt our delivery model onto GitOps (ArgoCD + Crossplane) so the whole environment could be restored from code if it ever happened again. Along the way I got SLA compliance to 99.9%+ across ten services, cut incident-resolution time by about half, and found enough savings from ARM/Graviton migration and cleaning up orphaned cloud resources to take our AWS bill from $3K to $1.2K a month."
+        "On the build side: a Kafka pipeline sustaining 4,000+ events/sec for a state-level telemetry dashboard, an RSU equity-management service with a zero-downtime QLDB-to-Postgres migration, subscription-billing systems for Tata Motors' connected-vehicle fleet (~₹1 crore of its ₹1.5 crore/month revenue, across ~500K vehicles), and a PII tokenization service for GDPR-compliant storage.",
+        "On the keep-it-running side: recovered from a full production EKS cluster outage, then rebuilt delivery onto GitOps (ArgoCD + Crossplane) so the environment could be restored from code. Got SLA compliance to 99.9%+ across ten services, cut incident-resolution time in half, and brought the AWS bill down from $3K to $1.2K a month."
       ]
     },
     {
       "company": "Sahaj Software",
-      "title": "Software Engineer I",
+      "title": "Full Stack Developer",
       "location": "Bengaluru, KA",
-      "dates": "Jan 2024 – July 2024",
+      "dates": "Jan 2024 – Jul 2024",
       "narrative": [
-        "Before I was full-time, I built the infrastructure that let the ML team demo models without babysitting servers: each model upload spun up an isolated, GPU-capable environment on its own, automatically, via Terraform and ECS Fargate, and it tore itself down after 30 minutes of inactivity so we weren't paying for idle GPUs. Extended the same pipeline to real GPU workloads on EC2 g4dn instances so the environment matched whatever the model actually needed."
+        "Built the infrastructure that let the ML team demo models without babysitting servers: each model upload spun up an isolated, GPU-capable environment automatically via Terraform and ECS Fargate, tearing itself down after 30 minutes idle. Later extended the pipeline to real GPU workloads on EC2 g4dn instances."
       ]
     }
   ],
