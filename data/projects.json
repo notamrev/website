@@ -1,1 +1,18 @@
-[]
+[
+  {
+    "name": "codingPractice",
+    "description": "Coding problems/lab stuff I experiment with",
+    "language": "C++",
+    "url": "https://github.com/notamrev/codingPractice",
+    "stars": 0,
+    "updatedAt": "2026-08-17T09:00:37Z"
+  },
+  {
+    "name": "kvstore",
+    "description": "Dist kv store bigo ",
+    "language": "Java",
+    "url": "https://github.com/notamrev/kvstore",
+    "stars": 0,
+    "updatedAt": "2026-07-22T10:38:26Z"
+  }
+]

@@ -36,6 +36,7 @@ function main() {
   const notes = readJson(path.join(DATA_DIR, "notes.json"));
   const projects = readJson(path.join(DATA_DIR, "projects.json"));
   const trips = readJson(path.join(DATA_DIR, "trips.json"));
+  const githubActivity = readJson(path.join(DATA_DIR, "github-activity.json"));
 
   fs.rmSync(DIST_DIR, { recursive: true, force: true });
   fs.mkdirSync(DIST_DIR, { recursive: true });
@@ -47,7 +48,7 @@ function main() {
       title: resume.name,
       base: "",
       activeNav: "home",
-      bodyHtml: renderHome(resume, projects),
+      bodyHtml: renderHome(resume, projects, githubActivity),
       name: resume.name,
     })
   );

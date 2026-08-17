@@ -6,6 +6,11 @@
   --accent: #0000ee;
   --border: #ccc;
   --code-bg: #f2f2f2;
+  --activity-0: #ebedf0;
+  --activity-1: #c6dcf5;
+  --activity-2: #8ab4f0;
+  --activity-3: #4c85d6;
+  --activity-4: #0000ee;
 }
 
 [data-theme="dark"] {
@@ -16,6 +21,11 @@
   --accent: #8ab4f8;
   --border: #444;
   --code-bg: #1e1e1e;
+  --activity-0: #1e1e1e;
+  --activity-1: #1a3a63;
+  --activity-2: #2c5da3;
+  --activity-3: #4f85d6;
+  --activity-4: #8ab4f8;
 }
 
 * {
@@ -23,14 +33,14 @@
 }
 
 body {
-  max-width: 700px;
+  max-width: 640px;
   margin: 0 auto;
   padding: 2rem 1.25rem 4rem;
   font-family: Georgia, "Times New Roman", serif;
-  font-size: 18px;
+  font-size: 16px;
   color: var(--text);
   background: var(--bg);
-  line-height: 1.6;
+  line-height: 1.5;
 }
 
 header.site-header {
@@ -89,23 +99,27 @@ a {
   font-size: 1.2rem;
 }
 
-.job {
-  margin-bottom: 1.5rem;
+.bio-list {
+  margin: 0 0 1.5rem;
+  padding-left: 1.25rem;
 }
 
-.job-header .title-line {
-  display: block;
-  font-weight: bold;
+.bio-list li {
+  margin-bottom: 0.4rem;
 }
 
-.job-header .dates {
-  display: block;
+.section ul {
+  margin: 0;
+  padding-left: 1.25rem;
+}
+
+.section li {
+  margin-bottom: 0.4rem;
+}
+
+.section .dates {
   color: var(--muted);
   font-size: 0.9rem;
-}
-
-.job p {
-  margin: 0.5rem 0 0;
 }
 
 .resume-links {
@@ -183,6 +197,47 @@ a {
 
 [data-theme="dark"] .legend-project {
   background: #3a5a80;
+}
+
+.activity-summary {
+  font-size: 0.9rem;
+  color: var(--muted);
+  margin-bottom: 0.75rem;
+}
+
+.activity-grid {
+  display: flex;
+  gap: 3px;
+  overflow-x: auto;
+}
+
+.activity-week {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.activity-cell {
+  width: 10px;
+  height: 10px;
+  border-radius: 2px;
+  background: var(--activity-0);
+}
+
+.activity-cell[data-level="1"] {
+  background: var(--activity-1);
+}
+
+.activity-cell[data-level="2"] {
+  background: var(--activity-2);
+}
+
+.activity-cell[data-level="3"] {
+  background: var(--activity-3);
+}
+
+.activity-cell[data-level="4"] {
+  background: var(--activity-4);
 }
 
 .contact-links {

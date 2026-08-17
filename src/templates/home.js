@@ -1,5 +1,6 @@
 import { escapeHtml } from "./util.js";
 import { buildSkillsGraph } from "./graph-data.js";
+import { renderActivity } from "./activity.js";
 
 function safeJsonForScriptTag(value) {
   // Prevent a project/language name that happens to contain "</script>"
@@ -7,13 +8,14 @@ function safeJsonForScriptTag(value) {
   return JSON.stringify(value).replace(/</g, "\\u003c");
 }
 
-export function renderHome(resume, projects) {
+export function renderHome(resume, projects, githubActivity) {
   const githubLink = resume.links.find((link) => link.label === "GitHub");
   const skillsGraph = buildSkillsGraph(projects ?? [], githubLink?.url);
+  const activitySection = renderActivity(githubActivity, githubLink?.url);
 
   const graphSection = skillsGraph.nodes.length
     ? `<section class="section">
-      <h2>GitHub Activity</h2>
+      <h2>Skills Graph</h2>
       <canvas id="skills-graph" width="680" height="320"></canvas>
       <script type="application/json" id="skills-graph-data">${safeJsonForScriptTag(skillsGraph)}</script>
       <p class="graph-legend">
@@ -26,12 +28,16 @@ export function renderHome(resume, projects) {
     </section>`
     : "";
 
-  const bioParagraphs = (Array.isArray(resume.bio) ? resume.bio : [resume.bio])
-    .map((paragraph) => `<p class="summary">${escapeHtml(paragraph)}</p>`)
-    .join("\n    ");
+  const bioItems = (Array.isArray(resume.bio) ? resume.bio : [resume.bio])
+    .map((line) => `<li>${escapeHtml(line)}</li>`)
+    .join("\n      ");
 
   return `<h2>${escapeHtml(resume.name)}</h2>
-    ${bioParagraphs}
+    <ul class="bio-list">
+      ${bioItems}
+    </ul>
 
-    ${graphSection}`;
+    ${graphSection}
+
+    ${activitySection}`;
 }

@@ -1,6 +1,10 @@
 import { escapeHtml } from "./util.js";
 
 export function renderResume(resume) {
+  const summaryHtml = (Array.isArray(resume.summary) ? resume.summary : [resume.summary])
+    .map((line) => `<p>${escapeHtml(line)}</p>`)
+    .join("\n    ");
+
   const contactLinks = [
     resume.email ? `<a href="mailto:${escapeHtml(resume.email)}">${escapeHtml(resume.email)}</a>` : "",
     ...resume.links.map((link) => `<a href="${escapeHtml(link.url)}">${escapeHtml(link.label)}</a>`),
@@ -18,17 +22,10 @@ export function renderResume(resume) {
     .join("\n      ");
 
   const experienceHtml = resume.experience
-    .map((job) => {
-      const narrativeParagraphs = Array.isArray(job.narrative) ? job.narrative : [job.summary];
-      const narrativeHtml = narrativeParagraphs.map((p) => `<p>${escapeHtml(p)}</p>`).join("\n        ");
-      return `<div class="job">
-        <div class="job-header">
-          <span class="title-line">${escapeHtml(job.title)}, ${escapeHtml(job.company)}, ${escapeHtml(job.location)}</span>
-          <span class="dates">${escapeHtml(job.dates)}</span>
-        </div>
-        ${narrativeHtml}
-      </div>`;
-    })
+    .map(
+      (job) =>
+        `<li>${escapeHtml(job.title)}, ${escapeHtml(job.company)} <span class="dates">(${escapeHtml(job.dates)})</span></li>`
+    )
     .join("\n      ");
 
   const projectsHtml = resume.projects
@@ -42,20 +39,15 @@ export function renderResume(resume) {
     )
     .join("\n      ");
 
-  const awardsHtml = (resume.additional?.awards ?? []).map((a) => `<li>${escapeHtml(a)}</li>`).join("\n      ");
-  const publicationsHtml = (resume.additional?.publications ?? [])
-    .map((p) => `<li>${escapeHtml(p)}</li>`)
+  const additionalHtml = [...(resume.additional?.awards ?? []), ...(resume.additional?.publications ?? [])]
+    .map((item) => `<li>${escapeHtml(item)}</li>`)
     .join("\n      ");
 
   return `<h2>About Me</h2>
     <p class="contact-links">
     ${contactLinks}
     </p>
-
-    <section class="section">
-      <h2>Overview</h2>
-      <p>${escapeHtml(resume.summary)}</p>
-    </section>
+    ${summaryHtml}
 
     <section class="section">
       <h2>Résumés</h2>
@@ -65,8 +57,10 @@ export function renderResume(resume) {
     </section>
 
     <section class="section">
-      <h2>Work Experience</h2>
+      <h2>Work</h2>
+      <ul>
       ${experienceHtml}
+      </ul>
     </section>
 
     <section class="section">
@@ -84,14 +78,9 @@ export function renderResume(resume) {
     </section>
 
     <section class="section">
-      <h2>Additional Information</h2>
-      <p><strong>Awards</strong></p>
+      <h2>Additional</h2>
       <ul>
-      ${awardsHtml}
-      </ul>
-      <p><strong>Publications</strong></p>
-      <ul>
-      ${publicationsHtml}
+      ${additionalHtml}
       </ul>
     </section>`;
 }

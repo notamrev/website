@@ -8,11 +8,14 @@
     { "label": "GitHub", "url": "https://github.com/notamrev" }
   ],
   "bio": [
-    "I grew up in Piscataway, New Jersey, did my schooling at NPS Yelahanka and college at PES in Electronic City, and somewhere along the way, Bangalore quietly became home.",
-    "I'm the quiet one in most rooms. Small circle, happy to listen. But ask about motorcycles, aviation documentaries, or whatever research paper I fell into that week, and I won't stop talking.",
-    "Weekends go to saxophone, football, climbing, treks with my camera, and actual cooking. I've traded chasing gym numbers for calisthenics, and I'm a sucker for a good gadget review."
+    "I'm a backend engineer who ended up doing a lot of on-call and infra work too.",
+    "I like to talk about motorcycles, aviation documentaries, and research papers.",
+    "Hobbies: saxophone, football, climbing, treks with a camera, cooking."
   ],
-  "summary": "I write backend systems for a living, and ended up doing a lot of on-call/infrastructure work too, so I keep two résumés. The backend one covers feature delivery: Java, Kotlin, Go, Spring Boot, distributed systems. The SRE one covers the 2 a.m. version of me: Kubernetes, GitOps, incident response, keeping the AWS bill down. Same job, different lens, grab whichever matches the role.",
+  "summary": [
+    "Backend: Java, Kotlin, Python, Spring Boot, distributed systems.",
+    "SRE: Kubernetes, GitOps, incident response, cost optimization, reliability, observability."
+  ],
   "resumes": [
     {
       "label": "Backend / Product Engineering",
@@ -30,20 +33,13 @@
       "company": "Sahaj Software",
       "title": "Software Development Engineer I",
       "location": "Bengaluru, KA",
-      "dates": "Aug 2024 – Present",
-      "narrative": [
-        "On the build side: a Kafka pipeline sustaining 4,000+ events/sec for a state-level telemetry dashboard, an RSU equity-management service with a zero-downtime QLDB-to-Postgres migration, subscription-billing systems for Tata Motors' connected-vehicle fleet (~₹1 crore of its ₹1.5 crore/month revenue, across ~500K vehicles), and a PII tokenization service for GDPR-compliant storage.",
-        "On the keep-it-running side: recovered from a full production EKS cluster outage, then rebuilt delivery onto GitOps (ArgoCD + Crossplane) so the environment could be restored from code. Got SLA compliance to 99.9%+ across ten services, cut incident-resolution time in half, and brought the AWS bill down from $3K to $1.2K a month."
-      ]
+      "dates": "Aug 2024 – Present"
     },
     {
       "company": "Sahaj Software",
       "title": "Full Stack Developer",
       "location": "Bengaluru, KA",
-      "dates": "Jan 2024 – Jul 2024",
-      "narrative": [
-        "Built the infrastructure that let the ML team demo models without babysitting servers: each model upload spun up an isolated, GPU-capable environment automatically via Terraform and ECS Fargate, tearing itself down after 30 minutes idle. Later extended the pipeline to real GPU workloads on EC2 g4dn instances."
-      ]
+      "dates": "Jan 2024 – Jul 2024"
     }
   ],
   "projects": [

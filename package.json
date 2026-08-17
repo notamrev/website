@@ -8,7 +8,8 @@
     "fetch:notion": "node --env-file-if-exists=.env src/fetch-notion.js",
     "fetch:trips": "node --env-file-if-exists=.env src/fetch-trips.js",
     "fetch:github": "node src/fetch-github.js",
-    "build": "npm run fetch:notion && npm run fetch:trips && npm run fetch:github && node src/build.js",
+    "fetch:github-activity": "node src/fetch-github-activity.js",
+    "build": "npm run fetch:notion && npm run fetch:trips && npm run fetch:github && npm run fetch:github-activity && node src/build.js",
     "build:offline": "node src/build.js",
     "serve": "python3 -m http.server --directory dist 3000"
   },
