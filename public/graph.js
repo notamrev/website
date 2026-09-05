@@ -47,21 +47,25 @@
     .map((e) => ({ source: nodeById.get(e.source), target: nodeById.get(e.target) }))
     .filter((e) => e.source && e.target);
 
-  const RADIUS = { root: 22, category: 16, language: 10, project: 5 };
-  const PALETTE = {
-    light: {
-      node: { root: "#0d1b2a", category: "#1a5fb4", language: "#5b9bd9", project: "#a9c4e0" },
-      edge: "#d8d8d8",
-      label: "#1a1a1a",
-    },
-    dark: {
-      node: { root: "#e8e8e8", category: "#7aa9e0", language: "#5588c2", project: "#3a5a80" },
-      edge: "#3a4048",
-      label: "#e8e8e8",
-    },
-  };
+  const RADIUS = { root: 20, category: 14, language: 9, project: 5 };
+  // Every node/edge color is read from the site's own CSS custom properties
+  // (accent/text/muted/border) rather than a second hardcoded palette, so
+  // the graph automatically stays in sync with the one-accent theme system
+  // and the light/dark toggle.
+  const ALPHA = { root: 1, category: 1, language: 0.6, project: 0.35 };
+  function cssVar(name, fallback) {
+    const value = getComputedStyle(document.documentElement).getPropertyValue(name).trim();
+    return value || fallback;
+  }
   function currentPalette() {
-    return document.documentElement.dataset.theme === "dark" ? PALETTE.dark : PALETTE.light;
+    const accent = cssVar("--accent", "#c9662b");
+    const text = cssVar("--text", "#1a1a1a");
+    const muted = cssVar("--muted", "#595959");
+    return {
+      node: { root: accent, category: text, language: muted, project: muted },
+      edge: cssVar("--border", "#d8d8d8"),
+      label: text,
+    };
   }
   const REST_LENGTH = 70;
 
@@ -130,13 +134,18 @@
 
     for (const n of nodes) {
       const r = RADIUS[n.type] || 6;
+      ctx.globalAlpha = ALPHA[n.type] ?? 1;
       ctx.beginPath();
-      ctx.fillStyle = palette.node[n.type] || "#999";
+      ctx.fillStyle = palette.node[n.type] || palette.label;
       ctx.arc(n.x, n.y, r, 0, Math.PI * 2);
       ctx.fill();
+      ctx.globalAlpha = 1;
 
       ctx.fillStyle = palette.label;
-      ctx.font = n.type === "root" || n.type === "category" ? "bold 12px sans-serif" : "11px sans-serif";
+      ctx.font =
+        n.type === "root" || n.type === "category"
+          ? "600 12px 'Space Grotesk', sans-serif"
+          : "11px 'Space Grotesk', sans-serif";
       ctx.fillText(n.label, n.x + r + 4, n.y + 4);
     }
   }

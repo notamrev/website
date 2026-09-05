@@ -1,0 +1,44 @@
+{
+  "schemaVersion": 1,
+  "targets": {
+    "/": {
+      "targetKind": "existing-ui",
+      "projectId": "6355575d-dab0-4664-923c-015b838d1c06",
+      "baselineDraftId": "a3b4bf2f-0b04-4f65-b14f-2facd5ecd7fe",
+      "activeDraftId": "a3b4bf2f-0b04-4f65-b14f-2facd5ecd7fe",
+      "designSystemPath": ".superdesign/design-system.md",
+      "contextFiles": [
+        ".superdesign/design-system.md",
+        ".superdesign/init/layouts.md",
+        ".superdesign/init/components.md",
+        ".superdesign/init/theme.md",
+        "src/templates/home.js",
+        "src/templates/activity.js",
+        "src/templates/graph-data.js",
+        "public/styles.css"
+      ],
+      "fingerprints": {
+        ".superdesign/design-system.md": "f87009e2cffb959192fa43f333712a423ddb00586e65a587be85f8acd5f91fb9",
+        ".superdesign/init/layouts.md": "d7d9ee129fc8b0914197597b3f84ae96711d37cea19105b1c788e5d74b44d41",
+        ".superdesign/init/components.md": "ae490650337f306a9b5299387867b7361d5d417ae4ad7d73cc71f5e9b79f78f",
+        ".superdesign/init/theme.md": "5f4164b381ff8b60257795fce7d5958f66d638141c05aaf2d5e560639da3f98",
+        "src/templates/home.js": "d810957bebcdc3c4f24539530b3d06f11fca53071bd8a671d8a1be2bdbfe183",
+        "src/templates/activity.js": "edf5be61214876d6c0e05f181d9c9d48a61b7b15861bc5c85b7577b0643bdea",
+        "src/templates/graph-data.js": "7dbfac72084d92088342571284879d9a829c0fe464fcea613c4116faa6ab73",
+        "public/styles.css": "3deaecd5504a913e2c9e7acdc9f479921d5f68f8b64ab7b8ddc4a1708002bf6"
+      },
+      "components": [
+        { "name": "SiteHeader", "id": "66145ce7-6f4c-4a32-8036-bc2e18901d1d", "sourcePath": "src/templates/layout.js" },
+        { "name": "SiteFooter", "id": "1ea084b6-ba66-4023-ba25-0bf5f70ecb9b", "sourcePath": "src/templates/layout.js" }
+      ],
+      "drafts": {
+        "a3b4bf2f-0b04-4f65-b14f-2facd5ecd7fe": {
+          "title": "Siddhant Verma | Editorial Portfolio Home",
+          "visualDirection": "restrained minimalist personal portfolio + editorial chapter-label motif: near-black/paper neutrals, one small deliberate copper accent detail, Space Grotesk labels, modest 28-34px name treatment, asymmetric whitespace-driven layout, oversized single-word ink-colored section labels (GRAPH/ACTIVITY) with thin-rule dividers instead of card fills at page-section level",
+          "currentVersion": 4
+        }
+      },
+      "updatedAt": "2026-09-06T00:20:00Z"
+    }
+  }
+}

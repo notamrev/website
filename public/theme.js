@@ -2,18 +2,16 @@
   const btn = document.getElementById("theme-toggle");
   if (!btn) return;
 
-  function updateLabel() {
-    const isDark = document.documentElement.dataset.theme === "dark";
-    btn.textContent = isDark ? "light" : "dark";
-    btn.setAttribute("aria-pressed", String(isDark));
+  function isDark() {
+    return document.documentElement.dataset.theme === "dark";
   }
 
-  updateLabel();
+  btn.setAttribute("aria-pressed", String(isDark()));
 
   btn.addEventListener("click", () => {
-    const next = document.documentElement.dataset.theme === "dark" ? "light" : "dark";
+    const next = isDark() ? "light" : "dark";
     document.documentElement.dataset.theme = next;
     localStorage.setItem("theme", next);
-    updateLabel();
+    btn.setAttribute("aria-pressed", String(next === "dark"));
   });
 })();

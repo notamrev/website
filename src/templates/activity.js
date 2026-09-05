@@ -46,11 +46,8 @@ export function renderActivity(days, githubProfileUrl) {
     ? ` on <a href="${escapeHtml(githubProfileUrl)}">GitHub</a>`
     : "";
 
-  return `<section class="section">
-      <h2>Recent Activity</h2>
-      <p class="activity-summary">${total} push${total === 1 ? "" : "es"} in the last 12 weeks${profileLink}</p>
-      <div class="activity-grid">
-        ${weeksHtml}
-      </div>
-    </section>`;
+  return `<p class="activity-summary"><strong>${total} push${total === 1 ? "" : "es"}</strong> tracked in the last 12 weeks${profileLink}</p>
+    <div class="activity-grid">
+      ${weeksHtml}
+    </div>`;
 }
