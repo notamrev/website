@@ -394,21 +394,19 @@ main {
 }
 
 .post-list,
-.trip-list,
 .project-list {
   list-style: none;
   padding: 0;
 }
 
 .post-list li,
-.trip-list li,
 .project-list li {
   border-top: 1px solid var(--border);
   padding: 1rem 0;
 }
 
 .post-list h3,
-.trip-card-body h3,
+.trip-card h3,
 .project-list h3 {
   margin: 0 0 0.25rem;
   font-size: 1.1rem;
@@ -501,32 +499,224 @@ main {
   margin-bottom: 1.5rem;
 }
 
+.trip-tag {
+  display: inline-block;
+  font-family: "Space Grotesk", sans-serif;
+  font-size: 10px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.2em;
+  color: var(--accent);
+  margin-bottom: 0.5rem;
+}
+
+.trip-tag::before {
+  content: "[";
+}
+
+.trip-tag::after {
+  content: "]";
+}
+
+.trips-header {
+  margin-bottom: 3rem;
+  padding-bottom: 2rem;
+  border-bottom: 1px solid var(--border);
+}
+
+.trips-header h2 {
+  margin: 0;
+  font-size: 28px;
+}
+
+.trips-subtitle {
+  margin: 0.5rem 0 0;
+  color: var(--muted);
+}
+
+.trip-grid {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 3rem 2rem;
+}
+
+@media (min-width: 640px) {
+  .trip-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+.trip-grid li {
+  border-top: none;
+  padding: 0;
+}
+
 .trip-card a {
+  display: block;
   color: var(--text);
   text-decoration: none;
 }
 
-.trip-cover {
-  display: block;
+.trip-card-image {
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  border-radius: 4px;
+  background: var(--card-bg);
+  margin-bottom: 1rem;
+}
+
+.trip-card-image img {
   width: 100%;
-  height: 300px;
+  height: 100%;
   object-fit: cover;
-  margin-bottom: 0.5rem;
+  display: block;
+  transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1);
 }
 
-.trip-cover-empty {
-  display: none;
+.trip-card a:hover .trip-card-image img {
+  transform: scale(1.03);
 }
 
-.trip-card-body p {
+.trip-card a:hover h3 {
+  text-decoration: underline;
+  text-decoration-color: var(--accent);
+  text-underline-offset: 4px;
+}
+
+.trip-card p {
   margin: 0.35rem 0 0;
   color: var(--muted);
+  font-size: 14px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.trip-header {
+  margin-bottom: 3rem;
+}
+
+.trip-summary {
+  max-width: 40rem;
+  margin-top: 1rem;
+  font-size: 17px;
 }
 
 .trip-content img {
   max-width: 100%;
   height: auto;
   margin: 0.75rem 0;
+}
+
+.trip-gallery {
+  list-style: none;
+  margin: 0 0 2rem;
+  padding: 0;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 8px;
+}
+
+@media (min-width: 640px) {
+  .trip-gallery {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+@media (min-width: 1024px) {
+  .trip-gallery {
+    grid-template-columns: 1fr 1fr 1fr;
+  }
+}
+
+.trip-gallery-item {
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  border-radius: 4px;
+  background: var(--card-bg);
+  border: none;
+  padding: 0;
+  cursor: zoom-in;
+}
+
+.trip-gallery-item img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.3s ease;
+}
+
+.trip-gallery-item:hover img {
+  transform: scale(1.02);
+  opacity: 0.92;
+}
+
+.lightbox {
+  display: none;
+  position: fixed;
+  inset: 0;
+  z-index: 999;
+  align-items: center;
+  justify-content: center;
+  padding: 2rem;
+  background: rgba(13, 13, 13, 0.95);
+}
+
+[data-theme="dark"] .lightbox {
+  background: rgba(0, 0, 0, 0.95);
+}
+
+.lightbox.active {
+  display: flex;
+}
+
+.lightbox img {
+  max-width: 90vw;
+  max-height: 85vh;
+  object-fit: contain;
+  border-radius: 2px;
+}
+
+.lightbox-close,
+.lightbox-nav {
+  position: absolute;
+  background: none;
+  border: none;
+  color: #fff;
+  cursor: pointer;
+  opacity: 0.7;
+  transition: opacity 0.2s ease;
+}
+
+.lightbox-close:hover,
+.lightbox-nav:hover {
+  opacity: 1;
+}
+
+.lightbox-close {
+  top: 1.5rem;
+  right: 1.5rem;
+  font-size: 2rem;
+  line-height: 1;
+}
+
+.lightbox-nav {
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 2rem;
+  padding: 1rem;
+}
+
+.lightbox-prev {
+  left: 0.5rem;
+}
+
+.lightbox-next {
+  right: 0.5rem;
 }
 
 .empty-state {

@@ -19,17 +19,25 @@
       ],
       "fingerprints": {
         ".superdesign/design-system.md": "f87009e2cffb959192fa43f333712a423ddb00586e65a587be85f8acd5f91fb9",
-        ".superdesign/init/layouts.md": "d7d9ee129fc8b0914197597b3f84ae96711d37cea19105b1c788e5d74b44d41",
-        ".superdesign/init/components.md": "ae490650337f306a9b5299387867b7361d5d417ae4ad7d73cc71f5e9b79f78f",
-        ".superdesign/init/theme.md": "5f4164b381ff8b60257795fce7d5958f66d638141c05aaf2d5e560639da3f98",
-        "src/templates/home.js": "d810957bebcdc3c4f24539530b3d06f11fca53071bd8a671d8a1be2bdbfe183",
-        "src/templates/activity.js": "edf5be61214876d6c0e05f181d9c9d48a61b7b15861bc5c85b7577b0643bdea",
-        "src/templates/graph-data.js": "7dbfac72084d92088342571284879d9a829c0fe464fcea613c4116faa6ab73",
-        "public/styles.css": "3deaecd5504a913e2c9e7acdc9f479921d5f68f8b64ab7b8ddc4a1708002bf6"
+        ".superdesign/init/layouts.md": "d7d9ee129fc8b0914197597b3f84ae96711d37cea19105b1c788e5d74b44d41a",
+        ".superdesign/init/components.md": "ae490650337f306a9b5299387867b7361d5d417ae4ad7d73cc71f5e9b79f78fb",
+        ".superdesign/init/theme.md": "5f4164b381ff8b60257795fce7d5958f66d638141c05aaf2d5e560639da3f980",
+        "src/templates/home.js": "5e34cb493e2b3fdbad5a34fdbd85f16f25cc72c8123bbfb08acefa1604bd7919",
+        "src/templates/activity.js": "2b4823d1fa85121d78d0f4b52c18d3329b30d0e961289ec020e2727c62fd4d1d",
+        "src/templates/graph-data.js": "7dbfac72084d92088342571284879d9a829c0fe464fcea613c4116faa6ab733c",
+        "public/styles.css": "cf5fa5232250826c3e6a9f11ce4a8ebffac9f7447099a1da61ec19bacf683076"
       },
       "components": [
-        { "name": "SiteHeader", "id": "66145ce7-6f4c-4a32-8036-bc2e18901d1d", "sourcePath": "src/templates/layout.js" },
-        { "name": "SiteFooter", "id": "1ea084b6-ba66-4023-ba25-0bf5f70ecb9b", "sourcePath": "src/templates/layout.js" }
+        {
+          "name": "SiteHeader",
+          "id": "66145ce7-6f4c-4a32-8036-bc2e18901d1d",
+          "sourcePath": "src/templates/layout.js"
+        },
+        {
+          "name": "SiteFooter",
+          "id": "1ea084b6-ba66-4023-ba25-0bf5f70ecb9b",
+          "sourcePath": "src/templates/layout.js"
+        }
       ],
       "drafts": {
         "a3b4bf2f-0b04-4f65-b14f-2facd5ecd7fe": {
@@ -38,7 +46,94 @@
           "currentVersion": 4
         }
       },
-      "updatedAt": "2026-09-06T00:20:00Z"
+      "codeImplemented": true,
+      "updatedAt": "2026-09-06T01:00:00Z"
+    },
+    "/trips": {
+      "targetKind": "existing-ui",
+      "projectId": "6355575d-dab0-4664-923c-015b838d1c06",
+      "baselineDraftId": "94a95748-087f-4abe-ad61-7af033524c80",
+      "activeDraftId": "94a95748-087f-4abe-ad61-7af033524c80",
+      "designSystemPath": ".superdesign/design-system.md",
+      "contextFiles": [
+        ".superdesign/design-system.md",
+        ".superdesign/init/layouts.md",
+        ".superdesign/init/components.md",
+        "src/templates/trips.js",
+        "public/styles.css"
+      ],
+      "fingerprints": {
+        ".superdesign/design-system.md": "f87009e2cffb959192fa43f333712a423ddb00586e65a587be85f8acd5f91fb9",
+        ".superdesign/init/layouts.md": "d7d9ee129fc8b0914197597b3f84ae96711d37cea19105b1c788e5d74b44d41a",
+        ".superdesign/init/components.md": "ae490650337f306a9b5299387867b7361d5d417ae4ad7d73cc71f5e9b79f78fb",
+        "src/templates/trips.js": "86459e71717783cf8b9bbfb07d6e5c848dd027984354efaeae5ac10059035f57",
+        "public/styles.css": "cf5fa5232250826c3e6a9f11ce4a8ebffac9f7447099a1da61ec19bacf683076"
+      },
+      "components": [
+        {
+          "name": "SiteHeader",
+          "id": "66145ce7-6f4c-4a32-8036-bc2e18901d1d",
+          "sourcePath": "src/templates/layout.js"
+        },
+        {
+          "name": "SiteFooter",
+          "id": "1ea084b6-ba66-4023-ba25-0bf5f70ecb9b",
+          "sourcePath": "src/templates/layout.js"
+        }
+      ],
+      "drafts": {
+        "94a95748-087f-4abe-ad61-7af033524c80": {
+          "title": "Trips Index \u2014 Editorial Redesign",
+          "visualDirection": "2-column responsive grid of trip cards, 4:3 cropped cover photos, copper-accent uppercase type tag, Space Grotesk titles, subtle hover lift/underline \u2014 same ink/paper/copper system as Home",
+          "currentVersion": 2
+        }
+      },
+      "codeImplemented": false,
+      "updatedAt": "2026-09-06T01:00:00Z"
+    },
+    "/trips/:slug": {
+      "targetKind": "existing-ui",
+      "projectId": "6355575d-dab0-4664-923c-015b838d1c06",
+      "sourceTarget": "/trips",
+      "sourceDraftId": "94a95748-087f-4abe-ad61-7af033524c80",
+      "activeDraftId": "a8a3ce1b-af20-414e-bf43-9c60a7e4c055",
+      "designSystemPath": ".superdesign/design-system.md",
+      "contextFiles": [
+        ".superdesign/design-system.md",
+        ".superdesign/init/layouts.md",
+        ".superdesign/init/components.md",
+        "src/templates/trips.js",
+        "public/styles.css"
+      ],
+      "fingerprints": {
+        ".superdesign/design-system.md": "f87009e2cffb959192fa43f333712a423ddb00586e65a587be85f8acd5f91fb9",
+        ".superdesign/init/layouts.md": "d7d9ee129fc8b0914197597b3f84ae96711d37cea19105b1c788e5d74b44d41a",
+        ".superdesign/init/components.md": "ae490650337f306a9b5299387867b7361d5d417ae4ad7d73cc71f5e9b79f78fb",
+        "src/templates/trips.js": "86459e71717783cf8b9bbfb07d6e5c848dd027984354efaeae5ac10059035f57",
+        "public/styles.css": "cf5fa5232250826c3e6a9f11ce4a8ebffac9f7447099a1da61ec19bacf683076"
+      },
+      "components": [
+        {
+          "name": "SiteHeader",
+          "id": "66145ce7-6f4c-4a32-8036-bc2e18901d1d",
+          "sourcePath": "src/templates/layout.js"
+        },
+        {
+          "name": "SiteFooter",
+          "id": "1ea084b6-ba66-4023-ba25-0bf5f70ecb9b",
+          "sourcePath": "src/templates/layout.js"
+        }
+      ],
+      "drafts": {
+        "a8a3ce1b-af20-414e-bf43-9c60a7e4c055": {
+          "title": "Trip Detail \u2014 Thailand",
+          "visualDirection": "responsive 3/2/1-column photo grid (4:3 crop, 8px gap, modest radius) replacing the stacked full-width image list, click-to-open full-screen lightbox with prev/next; header/back-link/title/tag/meta/summary in the established editorial style",
+          "parentDraftId": "94a95748-087f-4abe-ad61-7af033524c80",
+          "currentVersion": 1
+        }
+      },
+      "codeImplemented": false,
+      "updatedAt": "2026-09-06T01:00:00Z"
     }
   }
 }
