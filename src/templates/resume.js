@@ -50,7 +50,7 @@ export function renderResume(resume) {
     ${summaryHtml}
 
     <section class="section">
-      <h2>Résumés</h2>
+      <h2>Résumé</h2>
       <ul class="resume-links">
       ${resumesHtml}
       </ul>
