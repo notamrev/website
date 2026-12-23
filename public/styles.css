@@ -460,6 +460,44 @@ main {
   color: var(--muted);
 }
 
+.post-content h1,
+.post-content h2,
+.post-content h3 {
+  margin: 2.5rem 0 1rem;
+}
+
+.post-content h1:first-child,
+.post-content h2:first-child,
+.post-content h3:first-child {
+  margin-top: 0;
+}
+
+.post-content h1 {
+  font-size: 28px;
+  font-weight: 700;
+}
+
+.post-content h2 {
+  font-size: 22px;
+  font-weight: 700;
+}
+
+.post-content h3 {
+  font-size: 18px;
+  font-weight: 600;
+}
+
+.post-content strong {
+  font-weight: 700;
+}
+
+.post-content blockquote {
+  margin: 1.5rem 0;
+  padding-left: 1rem;
+  border-left: 2px solid var(--accent);
+  color: var(--muted);
+}
+
 .post-content pre {
   background: var(--code-bg);
   padding: 0.75rem;
