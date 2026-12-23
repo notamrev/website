@@ -4,55 +4,57 @@
   "email": "siddhantjverma@gmail.com",
   "phone": "+91 9036839908",
   "links": [
-    { "label": "LinkedIn", "url": "https://www.linkedin.com/in/siddhantjverma/" },
-    { "label": "GitHub", "url": "https://github.com/notamrev" }
+    {
+      "label": "LinkedIn",
+      "url": "https://www.linkedin.com/in/siddhantjverma/"
+    },
+    {
+      "label": "GitHub",
+      "url": "https://github.com/notamrev"
+    }
   ],
   "bio": [
-    "I'm a backend engineer who ended up doing a lot of on-call and infra work too.",
+    "I'm a backend engineer at Oracle. I build backend and platform systems on Kubernetes and AWS, with a lot of on-call and infra work along the way.",
     "I like to talk about motorcycles, aviation documentaries, and research papers.",
     "Hobbies: saxophone, football, climbing, treks with a camera, cooking."
   ],
   "summary": [
-    "Backend: Java, Kotlin, Python, Spring Boot, distributed systems.",
-    "SRE: Kubernetes, GitOps, incident response, cost optimization, reliability, observability."
+    "Backend: Java, Kotlin, Python, Go, Spring Boot, Micronaut, microservices, distributed systems.",
+    "Platform: AWS (EKS, ECS), Kubernetes, Terraform, GitOps, CI/CD, observability.",
+    "Data: PostgreSQL, Cassandra, Oracle, Kafka-backed streaming pipelines."
   ],
   "resumes": [
     {
-      "label": "Backend / Product Engineering",
-      "blurb": "Feature delivery, distributed systems, revenue-driving work, for backend or product engineering roles.",
-      "url": "siddhant-verma-sde.pdf"
-    },
-    {
-      "label": "Site Reliability / Platform Engineering",
-      "blurb": "Kubernetes, GitOps, observability, incident response, cost, for SRE or platform roles.",
-      "url": "siddhant-verma-sre.pdf"
+      "label": "Résumé",
+      "blurb": "Backend, distributed systems and cloud platform work, from Sahaj Software to Oracle.",
+      "url": "siddhant-verma.pdf"
     }
   ],
   "experience": [
     {
-      "company": "Sahaj Software",
-      "title": "Software Development Engineer I",
+      "company": "Oracle",
+      "title": "Senior Systems Engineer",
       "location": "Bengaluru, KA",
-      "dates": "Aug 2024 – Present"
+      "dates": "Oct 2026 – Present"
     },
     {
       "company": "Sahaj Software",
-      "title": "Full Stack Developer",
+      "title": "Solution Consultant (Backend / Platform)",
       "location": "Bengaluru, KA",
-      "dates": "Jan 2024 – Jul 2024"
+      "dates": "Jan 2024 – Oct 2026"
     }
   ],
   "projects": [
     {
-      "name": "Resilient Distributed Key-Value Store",
-      "description": "12K ops/sec at P99 80–100ms; built in Go with gRPC/Protobuf, leader-based replication, and consistent hashing."
+      "name": "Distributed Key-Value Store",
+      "description": "Built in Go with dual-hash key distribution, gRPC/Protobuf transport, and consistent-hash sharding for horizontal scale."
     }
   ],
   "education": [
     {
       "school": "PES University",
-      "degree": "B.Tech. Computer Science and Engineering (Machine Learning and Data Science)",
-      "detail": "C.N.R Rao Merit Scholarship, top 20% by SGPA, 40% tuition refund (Sem 7 & 8)."
+      "degree": "B.Tech. Computer Science and Engineering",
+      "detail": "Jan 2020 – Dec 2024. Coursework: Distributed Systems, Database Systems, Data Structures and Algorithms, Cloud Computing. C.N.R Rao Merit Scholarship (top 20% by SGPA)."
     }
   ],
   "additional": {
@@ -61,6 +63,12 @@
     ],
     "publications": [
       "Second-hand price prediction, a 93% accuracy end-to-end ML pipeline, published as an IEEE paper."
+    ],
+    "certifications": [
+      "Oracle Cloud Infrastructure Data Science Professional, OCI Multicloud Architect Associate, OCI Certified Foundations Associate."
+    ],
+    "openSource": [
+      "Contributed to Grafana and Kibana MCP."
     ]
   }
 }

@@ -64,7 +64,7 @@ export function renderHome(resume, projects, githubActivity) {
       <div>
         <h1 class="hero-name">${escapeHtml(resume.name)}</h1>
         <hr class="hero-rule">
-        <p class="hero-role">Backend &amp; SRE Engineer</p>
+        <p class="hero-role">Backend &amp; Platform Engineer</p>
       </div>
       <ul class="bio-list">
         ${bioItems}

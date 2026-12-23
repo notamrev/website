@@ -39,7 +39,7 @@ export function renderResume(resume) {
     )
     .join("\n      ");
 
-  const additionalHtml = [...(resume.additional?.awards ?? []), ...(resume.additional?.publications ?? [])]
+  const additionalHtml = [...(resume.additional?.certifications ?? []), ...(resume.additional?.openSource ?? []), ...(resume.additional?.awards ?? []), ...(resume.additional?.publications ?? [])]
     .map((item) => `<li>${escapeHtml(item)}</li>`)
     .join("\n      ");
 
